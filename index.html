@@ -1,77 +1,105 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07120d">
 <title>My Minecraft Server</title>
-
 <style>
-body {
-    background: #151515;
-    color: white;
-    font-family: Arial;
-    text-align: center;
-    padding-top: 100px;
-}
-
-.box {
-    background: #252525;
-    padding: 30px;
-    margin: auto;
-    max-width: 400px;
-    border-radius: 15px;
-}
-
-h1 {
-    color: #55ff55;
-}
-
-button {
-    background: #35aa35;
-    color: white;
-    border: none;
-    padding: 15px 25px;
-    font-size: 18px;
-    cursor: pointer;
-    border-radius: 8px;
-}
-
-button:hover {
-    background: #228822;
-}
-
-.ip {
-    font-size: 20px;
-    margin: 25px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap');
+:root{--green:#65ff79;--lime:#b5ff4a;--bg:#06100d;--panel:rgba(5,18,15,.83)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#f4fff5;font-family:Rajdhani,Arial,sans-serif;background:var(--bg);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,rgba(2,8,14,.38),rgba(2,12,8,.8)),url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;filter:saturate(1.15)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at center,transparent 15%,rgba(0,0,0,.62) 100%)}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid rgba(101,255,121,.35);background:rgba(3,10,13,.78);backdrop-filter:blur(12px);position:sticky;top:0;z-index:10}
+.logo{font-family:'Press Start 2P',monospace;font-size:clamp(10px,1.6vw,17px);color:white;text-shadow:0 0 12px #65ff79}
+.logo span{color:var(--green)}
+nav{display:flex;gap:24px}nav a{color:#dce8e1;text-decoration:none;font-weight:700;font-size:18px;transition:.25s}nav a:hover{color:var(--green);text-shadow:0 0 12px var(--green)}
+main{width:min(1000px,92%);margin:0 auto;text-align:center;padding:70px 0 40px}
+.kicker{letter-spacing:5px;text-transform:uppercase;color:var(--green);font-weight:700;font-size:18px;animation:fadeUp .8s both}
+h1{font-family:'Press Start 2P',monospace;font-size:clamp(25px,5.6vw,58px);line-height:1.5;margin:22px 0;text-shadow:0 5px 0 #162b1b,0 0 24px rgba(101,255,121,.4);animation:fadeUp .9s both}
+h1 span{color:var(--green)}
+.subtitle{font-size:clamp(18px,2.6vw,25px);color:#d9e7de;margin-bottom:36px;animation:fadeUp 1s both}
+.server-card{max-width:760px;margin:auto;padding:28px;border:1px solid rgba(101,255,121,.8);border-radius:18px;background:var(--panel);box-shadow:0 0 22px rgba(101,255,121,.18),inset 0 0 25px rgba(101,255,121,.05);backdrop-filter:blur(10px);animation:cardIn 1s both,glow 4s infinite alternate}
+.status{display:flex;justify-content:center;align-items:center;gap:10px;font-size:22px;font-weight:700;margin-bottom:22px}
+.dot{height:12px;width:12px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);animation:pulse 1.5s infinite}
+.iprow{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.ip{font-size:clamp(18px,3.5vw,30px);font-weight:700;letter-spacing:1px;background:rgba(0,0,0,.48);border:1px solid #4adf65;border-radius:10px;padding:16px 20px;flex:1;min-width:220px;text-shadow:0 0 12px #65ff79}
+button,.join{font-family:inherit;font-weight:700;font-size:21px;color:#07120a;background:linear-gradient(135deg,#b7ff54,#43e65f);border:0;border-radius:10px;padding:16px 25px;cursor:pointer;text-decoration:none;box-shadow:0 0 18px rgba(101,255,121,.45);transition:transform .2s,box-shadow .2s}
+button:hover,.join:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 30px rgba(101,255,121,.8)}
+button:active{transform:scale(.97)}
+.details{display:flex;justify-content:center;gap:50px;margin:25px 0 20px;font-size:19px;color:#c9d7ce}.details strong{display:block;color:var(--green);font-size:24px}
+.join{display:inline-block;margin-top:8px;padding:16px 45px;animation:joinGlow 2s infinite alternate}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:48px auto 25px;max-width:760px}
+.feature{padding:20px 12px;background:rgba(4,16,12,.78);border:1px solid rgba(101,255,121,.25);border-radius:12px;transition:.25s}
+.feature:hover{transform:translateY(-6px);border-color:var(--green);box-shadow:0 0 20px rgba(101,255,121,.2)}
+.feature .emoji{font-size:30px}.feature h3{margin:8px 0;color:var(--green);font-size:21px}.feature p{margin:0;color:#d0ddd4;font-size:17px}
+footer{padding:22px;text-align:center;color:#a9b9ad;letter-spacing:2px;border-top:1px solid rgba(101,255,121,.25)}
+#toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,25px);background:#65ff79;color:#06100d;font-weight:700;padding:13px 22px;border-radius:9px;opacity:0;transition:.3s;z-index:20}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.particle{position:fixed;width:4px;height:4px;background:#8dff9c;box-shadow:0 0 10px #65ff79;border-radius:50%;z-index:-1;animation:float linear infinite;opacity:.6}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+@keyframes glow{to{box-shadow:0 0 35px rgba(101,255,121,.3),inset 0 0 25px rgba(101,255,121,.1)}}
+@keyframes joinGlow{to{box-shadow:0 0 32px rgba(101,255,121,.75)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes float{from{transform:translateY(110vh)}to{transform:translateY(-10vh)}}
+@media(max-width:600px){header{padding:0 4%;height:65px}nav{gap:12px}nav a{font-size:15px}main{padding-top:45px}.server-card{padding:20px 14px}.details{gap:22px}.features{grid-template-columns:1fr}.iprow button{width:100%}}
 </style>
 </head>
-
 <body>
-
-<div class="box">
-<h1>⛏️ Minecraft Server</h1>
-<p>Welcome to our Minecraft world!</p>
-
-<div class="ip" id="ip">
-YOUR_SERVER_IP:PORT
-</div>
-
-<button onclick="copyIP()">Copy Server IP</button>
-
-<p>Version: YOUR_MC_VERSION</p>
-<p>Join us and have fun!</p>
-</div>
-
+<header>
+  <div class="logo">MY <span>MINECRAFT</span> SERVER</div>
+  <nav><a href="#home">Home</a><a href="#server">Server</a><a href="#features">Features</a></nav>
+</header>
+<main id="home">
+  <div class="kicker">Your next adventure starts here</div>
+  <h1>MINECRAFT<br><span>SERVER</span></h1>
+  <p class="subtitle">Explore. Build. Survive. Have fun with friends!</p>
+  <section class="server-card" id="server">
+    <div class="status"><span class="dot"></span> Server details</div>
+    <div class="iprow">
+      <div class="ip" id="serverIP">YOUR_SERVER_IP:PORT</div>
+      <button onclick="copyIP()">▣ Copy IP</button>
+    </div>
+    <div class="details">
+      <div>Edition<strong>JAVA / BEDROCK</strong></div>
+      <div>Version<strong>YOUR VERSION</strong></div>
+    </div>
+    <a class="join" href="#server" onclick="copyIP();return false;">▶ &nbsp; COPY &amp; JOIN</a>
+  </section>
+  <section class="features" id="features">
+    <div class="feature"><div class="emoji">⚡</div><h3>Adventure</h3><p>Explore a world with friends</p></div>
+    <div class="feature"><div class="emoji">🛡️</div><h3>Community</h3><p>Play fair and be friendly</p></div>
+    <div class="feature"><div class="emoji">⛏️</div><h3>Build & Survive</h3><p>Create your own adventure</p></div>
+  </section>
+</main>
+<footer>✦ SEE YOU IN-GAME ✦</footer>
+<div id="toast">Server IP copied!</div>
 <script>
-function copyIP() {
-    navigator.clipboard.writeText(
-        document.getElementById("ip").innerText
-    );
-    alert("Server IP copied!");
+const SERVER_IP = "YOUR_SERVER_IP:PORT"; // Replace with your real address
+document.getElementById("serverIP").textContent = SERVER_IP;
+async function copyIP(){
+  const toast=document.getElementById("toast");
+  try{
+    await navigator.clipboard.writeText(SERVER_IP);
+    toast.textContent="✓ Server IP copied!";
+  }catch(e){
+    toast.textContent="IP: "+SERVER_IP+" (select and copy)";
+  }
+  toast.classList.add("show");
+  setTimeout(()=>toast.classList.remove("show"),2200);
+}
+for(let i=0;i<28;i++){
+  const p=document.createElement("div");p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(7+Math.random()*13)+"s";
+  p.style.animationDelay=(-Math.random()*15)+"s";
+  p.style.opacity=(.2+Math.random()*.65);
+  document.body.appendChild(p);
 }
 </script>
-
 </body>
 </html>
