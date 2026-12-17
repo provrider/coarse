@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Minecraft Server</title>
+
+<style>
+body {
+    background: #151515;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 100px;
+}
+
+.box {
+    background: #252525;
+    padding: 30px;
+    margin: auto;
+    max-width: 400px;
+    border-radius: 15px;
+}
+
+h1 {
+    color: #55ff55;
+}
+
+button {
+    background: #35aa35;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+button:hover {
+    background: #228822;
+}
+
+.ip {
+    font-size: 20px;
+    margin: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>⛏️ Minecraft Server</h1>
+<p>Welcome to our Minecraft world!</p>
+
+<div class="ip" id="ip">
+YOUR_SERVER_IP:PORT
+</div>
+
+<button onclick="copyIP()">Copy Server IP</button>
+
+<p>Version: YOUR_MC_VERSION</p>
+<p>Join us and have fun!</p>
+</div>
+
+<script>
+function copyIP() {
+    navigator.clipboard.writeText(
+        document.getElementById("ip").innerText
+    );
+    alert("Server IP copied!");
+}
+</script>
+
+</body>
+</html>
